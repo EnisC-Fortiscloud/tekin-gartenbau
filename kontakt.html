@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kontakt · Tekin Garten- und Landschaftsbau</title>
+<meta name="description" content="Kontaktieren Sie Tekin Garten- und Landschaftsbau in Erlensee. Kostenlose Beratung vor Ort. Tel: +49 6183 ··· ···">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Epilogue:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+/* ── CONTACT LAYOUT ── */
+.contact-section {
+  padding: 5rem;
+  background: var(--white);
+}
+.contact-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; align-items: start;
+}
+
+/* ── FORM ── */
+.contact-form-wrap h2 { color: var(--green-deep); margin-bottom: .5rem; }
+.contact-form-wrap .lead { margin-bottom: 2.5rem; }
+
+.contact-form { display: flex; flex-direction: column; gap: 1.2rem; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
+.form-group { display: flex; flex-direction: column; gap: .4rem; }
+.form-group label {
+  font-size: .72rem; font-weight: 600; letter-spacing: .15em;
+  text-transform: uppercase; color: var(--green-mid);
+}
+.form-group input,
+.form-group textarea,
+.form-group select {
+  background: var(--white); border: 1.5px solid #d8e0d5;
+  padding: .9rem 1.1rem;
+  font-family: 'Epilogue', sans-serif; font-size: .9rem;
+  color: var(--text-dark); outline: none; appearance: none;
+  transition: border-color .3s, box-shadow .3s;
+  border-radius: 0;
+}
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus {
+  border-color: var(--green-fresh); box-shadow: 0 0 0 3px rgba(74,144,96,.1);
+}
+.form-group input::placeholder,
+.form-group textarea::placeholder { color: #b0bfac; }
+.form-group textarea { height: 130px; resize: vertical; }
+
+.form-checkbox {
+  display: flex; align-items: flex-start; gap: .8rem;
+  font-size: .82rem; color: var(--text-mid); font-weight: 300; line-height: 1.6;
+}
+.form-checkbox input[type="checkbox"] {
+  width: 18px; height: 18px; min-width: 18px; margin-top: .1rem;
+  accent-color: var(--green-mid); cursor: pointer; padding: 0; border: none; box-shadow: none;
+}
+
+.form-submit-row {
+  display: flex; align-items: center; gap: 1.5rem; flex-wrap: wrap;
+}
+.form-note {
+  font-size: .78rem; color: #aaa; font-weight: 300;
+}
+
+.form-success {
+  display: none;
+  background: linear-gradient(135deg, var(--green-mid), var(--green-deep));
+  color: var(--white); padding: 1.2rem 1.5rem;
+  font-size: .9rem; line-height: 1.65;
+  border-left: 4px solid var(--gold);
+}
+.form-error {
+  display: none;
+  background: #fff5f5; color: #c53030;
+  padding: 1rem 1.5rem; font-size: .85rem;
+  border-left: 4px solid #fc8181;
+}
+
+/* ── CONTACT INFO ── */
+.contact-info-wrap h2 { color: var(--green-deep); margin-bottom: 2rem; }
+
+.info-cards { display: flex; flex-direction: column; gap: 1.5rem; margin-bottom: 2.5rem; }
+.info-card {
+  display: flex; align-items: flex-start; gap: 1.2rem;
+  padding: 1.5rem; background: var(--cream);
+  border-left: 3px solid var(--green-fresh);
+  transition: border-color .25s;
+}
+.info-card:hover { border-color: var(--gold); }
+.info-icon {
+  width: 44px; height: 44px; min-width: 44px;
+  background: linear-gradient(135deg, var(--green-mid), var(--green-fresh));
+  border-radius: 50% 0 50% 0;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.1rem;
+}
+.info-text h3 {
+  font-family: 'Epilogue', sans-serif; font-size: .72rem; font-weight: 700;
+  letter-spacing: .15em; text-transform: uppercase; color: var(--green-mid);
+  margin-bottom: .3rem;
+}
+.info-text p { font-size: .9rem; font-weight: 300; line-height: 1.7; color: var(--text-mid); }
+.info-text a { color: var(--green-deep); text-decoration: none; font-weight: 400; }
+.info-text a:hover { color: var(--green-fresh); }
+
+/* ── EINSATZGEBIET ── */
+.einsatz { margin-top: 2rem; }
+.einsatz h3 {
+  font-family: 'Epilogue', sans-serif; font-size: .72rem; font-weight: 700;
+  letter-spacing: .15em; text-transform: uppercase; color: var(--green-mid);
+  margin-bottom: 1rem;
+}
+.einsatz-tags {
+  display: flex; flex-wrap: wrap; gap: .5rem;
+}
+.einsatz-tag {
+  background: var(--white); border: 1px solid #d8e0d5;
+  padding: .4rem 1rem; font-size: .8rem; font-weight: 400; color: var(--text-mid);
+  transition: background .25s, color .25s, border-color .25s;
+}
+.einsatz-tag:hover { background: var(--green-deep); color: var(--white); border-color: var(--green-deep); }
+
+/* ── OPENING HOURS ── */
+.hours-grid { display: grid; grid-template-columns: auto 1fr; gap: .3rem 1.5rem; }
+.hours-day { font-weight: 500; color: var(--green-deep); font-size: .88rem; }
+.hours-time { font-weight: 300; color: var(--text-mid); font-size: .88rem; }
+
+/* ── TRUST BAR ── */
+.trust-bar {
+  background: var(--cream);
+  padding: 3rem 5rem;
+  display: flex; align-items: center; justify-content: space-around; flex-wrap: wrap; gap: 2rem;
+  border-top: 1px solid #dde8d9;
+}
+.trust-item { text-align: center; }
+.trust-num {
+  font-family: 'Playfair Display', serif; font-size: 2.2rem; font-weight: 900;
+  color: var(--green-deep); line-height: 1;
+}
+.trust-label { font-size: .75rem; font-weight: 300; color: var(--text-mid); letter-spacing: .1em; text-transform: uppercase; margin-top: .2rem; }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 960px) {
+  .contact-section { padding: 4rem 1.5rem; }
+  .contact-grid { grid-template-columns: 1fr; gap: 4rem; }
+  .form-row { grid-template-columns: 1fr; }
+  .trust-bar { padding: 2.5rem 1.5rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="main-nav">
+  <a href="index.html" class="nav-logo">Tekin<span>Garten- und Landschaftsbau · Erlensee</span></a>
+  <ul class="nav-links">
+    <li><a href="index.html">Start</a></li>
+    <li><a href="projekte.html">Projekte</a></li>
+    <li><a href="bewertungen.html">Bewertungen</a></li>
+    <li><a href="kontakt.html" class="active">Kontakt</a></li>
+  </ul>
+  <a href="kontakt.html" class="nav-cta">Anfrage stellen</a>
+  <button class="hamburger" id="hamburger-btn" aria-label="Menü öffnen" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+<div class="mobile-menu" id="mobile-menu">
+  <a href="index.html" class="mob-link">Start</a>
+  <a href="projekte.html" class="mob-link">Projekte</a>
+  <a href="bewertungen.html" class="mob-link">Bewertungen</a>
+  <a href="kontakt.html" class="mob-link">Kontakt</a>
+  <a href="kontakt.html" class="btn-primary mobile-cta mob-link">Anfrage stellen</a>
+</div>
+
+<!-- PAGE HERO -->
+<div class="page-hero">
+  <div class="page-hero-content">
+    <p class="section-tag">Kontakt & Beratung</p>
+    <h1>Sprechen wir über Ihren Garten</h1>
+    <p>Kostenlose Beratung vor Ort — unverbindlich, schnell und zum Festpreis.</p>
+  </div>
+</div>
+
+<!-- TRUST BAR -->
+<div class="trust-bar reveal">
+  <div class="trust-item"><div class="trust-num">Kostenlos</div><div class="trust-label">Beratung vor Ort</div></div>
+  <div class="trust-item"><div class="trust-num">Festpreis</div><div class="trust-label">Keine Überraschungen</div></div>
+  <div class="trust-item"><div class="trust-num">4.8 ★</div><div class="trust-label">MyHammer Bewertung</div></div>
+  <div class="trust-item"><div class="trust-num">24h</div><div class="trust-label">Rückmeldung</div></div>
+</div>
+
+<!-- CONTACT SECTION -->
+<section class="contact-section">
+  <div class="contact-grid">
+
+    <!-- FORM -->
+    <div class="contact-form-wrap reveal">
+      <p class="section-tag">Anfrage stellen</p>
+      <h2 class="section-title">Schreiben Sie uns</h2>
+      <p class="lead">Beschreiben Sie kurz Ihr Vorhaben — wir melden uns innerhalb von 24 Stunden und vereinbaren einen kostenlosen Beratungstermin vor Ort.</p>
+
+      <!-- Formspree: action="https://formspree.io/f/IHRE_FORM_ID" ersetzen -->
+      <form class="contact-form" id="contact-form" action="mailto:info@tekin-gartenbau.de" method="POST" enctype="text/plain" novalidate>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="f-name">Ihr Name *</label>
+            <input type="text" id="f-name" name="name" placeholder="Max Mustermann" required autocomplete="name">
+          </div>
+          <div class="form-group">
+            <label for="f-phone">Telefon *</label>
+            <input type="tel" id="f-phone" name="telefon" placeholder="+49 6183 ···" required autocomplete="tel">
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="f-email">E-Mail</label>
+          <input type="email" id="f-email" name="email" placeholder="max@beispiel.de" autocomplete="email">
+        </div>
+        <div class="form-group">
+          <label for="f-service">Gewünschte Leistung</label>
+          <select id="f-service" name="leistung">
+            <option value="">— Bitte wählen —</option>
+            <option>Gartengestaltung / Gartenanlage</option>
+            <option>Pflasterarbeiten (Einfahrt, Terrasse, Weg)</option>
+            <option>Rasen-Neuanlage</option>
+            <option>Baumpflege & Heckenschnitt</option>
+            <option>Zaunbau & Sichtschutz</option>
+            <option>Gartenpflege & Wartung</option>
+            <option>Bewässerungsanlage</option>
+            <option>Sonstiges</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="f-area">Fläche / Umfang (ca.)</label>
+          <input type="text" id="f-area" name="flaeche" placeholder="z.B. ca. 80 m² Terrasse">
+        </div>
+        <div class="form-group">
+          <label for="f-message">Ihre Nachricht *</label>
+          <textarea id="f-message" name="nachricht" placeholder="Beschreiben Sie kurz Ihr Projekt oder Ihre Frage …" required></textarea>
+        </div>
+        <div class="form-checkbox">
+          <input type="checkbox" id="f-privacy" name="datenschutz" required>
+          <label for="f-privacy">Ich habe die <a href="#" onclick="openModal('modal-datenschutz');return false;" style="color:var(--green-mid);">Datenschutzerklärung</a> gelesen und bin mit der Verarbeitung meiner Daten zur Bearbeitung meiner Anfrage einverstanden. *</label>
+        </div>
+        <div class="form-submit-row">
+          <button type="submit" class="btn-primary">Anfrage absenden</button>
+          <span class="form-note">* Pflichtfelder</span>
+        </div>
+        <div class="form-success" id="form-success" role="alert">
+          ✓ Vielen Dank für Ihre Anfrage! Wir melden uns innerhalb von 24 Stunden bei Ihnen.
+        </div>
+        <div class="form-error" id="form-error" role="alert">
+          Bitte füllen Sie alle Pflichtfelder aus.
+        </div>
+      </form>
+    </div>
+
+    <!-- INFO -->
+    <div class="contact-info-wrap reveal reveal-delay-2">
+      <p class="section-tag">Direkt erreichen</p>
+      <h2 class="section-title">Kontaktdaten</h2>
+
+      <div class="info-cards">
+        <div class="info-card">
+          <div class="info-icon" aria-hidden="true">📍</div>
+          <div class="info-text">
+            <h3>Standort</h3>
+            <p>Erlensee, Hessen<br>Main-Kinzig-Kreis</p>
+          </div>
+        </div>
+        <div class="info-card">
+          <div class="info-icon" aria-hidden="true">📞</div>
+          <div class="info-text">
+            <h3>Telefon</h3>
+            <p><a href="tel:+496183000000">+49 6183 · ··· ···</a></p>
+            <div class="hours-grid" style="margin-top:.5rem">
+              <span class="hours-day">Mo – Fr</span><span class="hours-time">7:00 – 18:00 Uhr</span>
+              <span class="hours-day">Sa</span><span class="hours-time">8:00 – 14:00 Uhr</span>
+              <span class="hours-day">So</span><span class="hours-time">Geschlossen</span>
+            </div>
+          </div>
+        </div>
+        <div class="info-card">
+          <div class="info-icon" aria-hidden="true">✉️</div>
+          <div class="info-text">
+            <h3>E-Mail</h3>
+            <p><a href="mailto:info@tekin-gartenbau.de">info@tekin-gartenbau.de</a></p>
+          </div>
+        </div>
+        <div class="info-card">
+          <div class="info-icon" aria-hidden="true">⭐</div>
+          <div class="info-text">
+            <h3>Bewertungen</h3>
+            <p>4.8 / 5 Sterne · 45 Bewertungen<br>
+            <a href="https://www.my-hammer.de/auftragnehmer/garten-und-landschaftsbau-tekin/bewertungen" target="_blank" rel="noopener">Profil auf MyHammer →</a></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="einsatz">
+        <h3>Einsatzgebiet</h3>
+        <div class="einsatz-tags">
+          <span class="einsatz-tag">Erlensee</span>
+          <span class="einsatz-tag">Hanau</span>
+          <span class="einsatz-tag">Langenselbold</span>
+          <span class="einsatz-tag">Rodenbach</span>
+          <span class="einsatz-tag">Schöneck</span>
+          <span class="einsatz-tag">Maintal</span>
+          <span class="einsatz-tag">Gelnhausen</span>
+          <span class="einsatz-tag">Nidderau</span>
+          <span class="einsatz-tag">Ronneburg</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <span class="footer-logo">Tekin Garten- und Landschaftsbau</span>
+      <p>Ihr zuverlässiger Fachbetrieb für Garten- und Landschaftsbau im Main-Kinzig-Kreis.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Navigation</h4>
+      <ul>
+        <li><a href="index.html">Startseite</a></li>
+        <li><a href="projekte.html">Projekte</a></li>
+        <li><a href="bewertungen.html">Bewertungen</a></li>
+        <li><a href="kontakt.html">Kontakt</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Kontakt</h4>
+      <ul>
+        <li><a href="tel:+496183000000">+49 6183 · ··· ···</a></li>
+        <li><a href="mailto:info@tekin-gartenbau.de">info@tekin-gartenbau.de</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Tekin Garten- und Landschaftsbau · Erlensee</span>
+    <div class="footer-legal">
+      <a onclick="openModal('modal-impressum')">Impressum</a>
+      <a onclick="openModal('modal-datenschutz')">Datenschutz</a>
+      <a onclick="openModal('modal-agb')">AGB</a>
+    </div>
+  </div>
+</footer>
+
+<!-- MODALS -->
+<div class="modal-overlay" id="modal-impressum"><div class="modal"><button class="modal-close" onclick="closeModal('modal-impressum')">✕</button><h2>Impressum</h2><h3>Betreiber</h3><address>Tekin Garten- und Landschaftsbau<br>Musterstraße 1, 63526 Erlensee</address><h3>Kontakt</h3><p>Tel: +49 6183 · ··· ···<br>E-Mail: info@tekin-gartenbau.de</p><p class="modal-note">Bitte ersetzen Sie die Platzhalterdaten durch Ihre tatsächlichen Angaben.</p></div></div>
+<div class="modal-overlay" id="modal-datenschutz"><div class="modal"><button class="modal-close" onclick="closeModal('modal-datenschutz')">✕</button><h2>Datenschutzerklärung</h2><h3>Verantwortliche Stelle</h3><p>Tekin Garten- und Landschaftsbau, Musterstraße 1, 63526 Erlensee</p><h3>Erhobene Daten</h3><p>Kontaktformular-Daten werden ausschließlich zur Bearbeitung Ihrer Anfrage genutzt.</p><p class="modal-note">Bitte lassen Sie eine rechtssichere Datenschutzerklärung erstellen.</p></div></div>
+<div class="modal-overlay" id="modal-agb"><div class="modal"><button class="modal-close" onclick="closeModal('modal-agb')">✕</button><h2>AGB</h2><h3>§ 1 Geltungsbereich</h3><p>Diese AGB gelten für alle Verträge zwischen Tekin Garten- und Landschaftsbau und dem Auftraggeber.</p><h3>§ 2 Vertragsschluss</h3><p>Ein Vertrag kommt erst durch schriftliche Auftragsbestätigung zustande.</p><p class="modal-note">Bitte lassen Sie rechtssichere AGB durch einen Fachanwalt erstellen.</p></div></div>
+
+<script>
+  const observer = new IntersectionObserver(e => e.forEach(x => { if (x.isIntersecting) { x.target.classList.add('visible'); observer.unobserve(x.target); } }), { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  const nav = document.getElementById('main-nav');
+  window.addEventListener('scroll', () => { nav.style.padding = window.scrollY > 60 ? (window.innerWidth > 960 ? '.75rem 5rem' : '.6rem 1.5rem') : (window.innerWidth > 960 ? '1.2rem 5rem' : '1rem 1.5rem'); });
+
+  const btn = document.getElementById('hamburger-btn'), menu = document.getElementById('mobile-menu');
+  btn.addEventListener('click', () => { const o = menu.classList.toggle('open'); btn.classList.toggle('open', o); btn.setAttribute('aria-expanded', o); document.body.style.overflow = o ? 'hidden' : ''; });
+  document.querySelectorAll('.mob-link').forEach(l => l.addEventListener('click', () => { menu.classList.remove('open'); btn.classList.remove('open'); document.body.style.overflow = ''; }));
+
+  // Form
+  document.getElementById('contact-form').addEventListener('submit', function(e) {
+    const name = document.getElementById('f-name').value.trim();
+    const phone = document.getElementById('f-phone').value.trim();
+    const msg = document.getElementById('f-message').value.trim();
+    const privacy = document.getElementById('f-privacy').checked;
+    const success = document.getElementById('form-success');
+    const error = document.getElementById('form-error');
+
+    if (!name || !phone || !msg || !privacy) {
+      e.preventDefault();
+      error.style.display = 'block';
+      success.style.display = 'none';
+      return;
+    }
+    error.style.display = 'none';
+
+    // If mailto: fallback (no real endpoint set)
+    if (this.action.includes('mailto:')) {
+      e.preventDefault();
+      success.style.display = 'block';
+      this.reset();
+      setTimeout(() => { success.style.display = 'none'; }, 8000);
+    }
+  });
+
+  function openModal(id) { document.getElementById(id).classList.add('open'); document.body.style.overflow = 'hidden'; }
+  function closeModal(id) { document.getElementById(id).classList.remove('open'); document.body.style.overflow = ''; }
+  document.querySelectorAll('.modal-overlay').forEach(o => o.addEventListener('click', e => { if (e.target === o) closeModal(o.id); }));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') document.querySelectorAll('.modal-overlay.open').forEach(m => closeModal(m.id)); });
+  document.querySelectorAll('.footer-legal a').forEach(a => a.addEventListener('keydown', e => { if (e.key === 'Enter') a.click(); }));
+</script>
+</body>
+</html>

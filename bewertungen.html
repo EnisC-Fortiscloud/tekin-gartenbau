@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kundenbewertungen · Tekin Garten- und Landschaftsbau</title>
+<meta name="description" content="45 verifizierte Kundenbewertungen für Tekin Garten- und Landschaftsbau. Durchschnitt 4.8 von 5 Sternen auf MyHammer.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Epilogue:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+/* ── RATING OVERVIEW ── */
+.rating-overview {
+  background: var(--cream);
+  padding: 5rem;
+  display: grid; grid-template-columns: auto 1fr auto;
+  align-items: center; gap: 5rem;
+}
+.rating-score { text-align: center; }
+.rating-big {
+  font-family: 'Playfair Display', serif;
+  font-size: 6rem; font-weight: 900; line-height: 1;
+  color: var(--green-deep);
+}
+.rating-stars-big {
+  font-size: 2rem; color: var(--gold); letter-spacing: .1em; display: block; margin: .3rem 0;
+}
+.rating-count { font-size: .88rem; color: var(--text-mid); font-weight: 300; }
+
+.rating-bars { flex: 1; display: flex; flex-direction: column; gap: .7rem; }
+.bar-row { display: flex; align-items: center; gap: 1rem; }
+.bar-label { font-size: .8rem; font-weight: 500; width: 50px; color: var(--text-mid); text-align: right; white-space: nowrap; }
+.bar-track { flex: 1; height: 8px; background: #dde8d9; border-radius: 4px; overflow: hidden; }
+.bar-fill { height: 100%; background: linear-gradient(90deg, var(--green-mid), var(--green-fresh)); border-radius: 4px; }
+.bar-count { font-size: .78rem; color: var(--text-mid); width: 30px; }
+
+.myhammer-badge {
+  display: flex; flex-direction: column; align-items: center; gap: .6rem;
+  padding: 2rem; border: 2px solid var(--green-fresh);
+  text-align: center;
+}
+.myhammer-badge .badge-logo {
+  font-family: 'Playfair Display', serif; font-size: 1.3rem;
+  font-weight: 700; color: var(--green-deep);
+}
+.myhammer-badge p {
+  font-size: .8rem; color: var(--text-mid); font-weight: 300; line-height: 1.5;
+}
+.myhammer-badge .badge-stars { color: var(--gold); font-size: 1.3rem; letter-spacing: .08em; }
+.myhammer-badge a {
+  font-size: .78rem; color: var(--green-mid); text-decoration: underline;
+}
+
+/* ── REVIEWS SECTION ── */
+.reviews-section { padding: 5rem; background: var(--white); }
+.reviews-section h2.section-title { margin-bottom: 3rem; }
+
+.reviews-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 2rem;
+}
+
+.review-card {
+  background: var(--white);
+  border: 1px solid #e2ead f;
+  border: 1px solid #e4ece0;
+  display: flex; flex-direction: column;
+  transition: box-shadow .3s, transform .3s;
+  overflow: hidden;
+}
+.review-card:hover { box-shadow: 0 12px 40px rgba(0,0,0,.09); transform: translateY(-3px); }
+
+.review-card-image {
+  width: 100%; aspect-ratio: 16/9;
+  object-fit: cover; display: block;
+}
+.review-card-image-placeholder {
+  width: 100%; aspect-ratio: 16/9;
+  background: linear-gradient(135deg, var(--green-mid), var(--green-deep));
+  display: flex; align-items: center; justify-content: center;
+  font-size: 2.5rem;
+}
+
+.review-card-body { padding: 1.8rem; flex: 1; display: flex; flex-direction: column; }
+
+.review-stars {
+  color: var(--gold); font-size: 1rem; letter-spacing: .08em;
+  margin-bottom: .8rem; display: flex; align-items: center; gap: .5rem;
+}
+.review-stars-empty { color: #ddd; }
+.review-stars .rating-num {
+  font-size: .8rem; color: var(--text-mid); font-weight: 400;
+  font-family: 'Epilogue', sans-serif;
+}
+
+.review-text {
+  font-family: 'Playfair Display', serif;
+  font-size: .95rem; font-weight: 400; font-style: italic;
+  color: var(--text-dark); line-height: 1.7;
+  flex: 1; margin-bottom: 1.2rem;
+}
+.review-text.no-text {
+  font-style: normal; font-family: 'Epilogue', sans-serif;
+  font-size: .85rem; color: var(--text-mid); font-weight: 300;
+}
+
+.review-meta {
+  border-top: 1px solid #eef1ec;
+  padding-top: 1rem; margin-top: auto;
+  display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem;
+}
+.review-author strong {
+  display: block; font-size: .88rem; font-weight: 600;
+  color: var(--green-deep); margin-bottom: .15rem;
+}
+.review-author span {
+  font-size: .78rem; color: var(--text-mid); font-weight: 300;
+}
+.review-project {
+  font-size: .72rem; color: var(--green-mid); font-weight: 500;
+  letter-spacing: .08em; text-transform: uppercase;
+  text-align: right; flex-shrink: 0;
+}
+.review-date { font-size: .72rem; color: #aaa; margin-top: .15rem; }
+
+.review-source {
+  display: inline-flex; align-items: center; gap: .4rem;
+  margin-top: .8rem;
+  font-size: .7rem; color: #aaa; font-weight: 400;
+}
+.review-source::before {
+  content: '✓'; width: 14px; height: 14px;
+  background: var(--green-fresh); color: white; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center; font-size: .6rem; font-weight: 700;
+  flex-shrink: 0;
+}
+
+/* HANDWERKER REPLY */
+.review-reply {
+  background: #f5f9f4;
+  border-left: 3px solid var(--green-fresh);
+  padding: .8rem 1rem; margin-top: .8rem;
+  font-size: .82rem; color: var(--text-mid);
+  font-weight: 300; line-height: 1.6;
+}
+.review-reply strong { color: var(--green-mid); font-weight: 600; display: block; margin-bottom: .2rem; font-size: .75rem; letter-spacing: .05em; text-transform: uppercase; }
+
+/* MORE REVIEWS BANNER */
+.more-reviews-banner {
+  background: var(--green-deep);
+  padding: 4rem 5rem;
+  text-align: center;
+}
+.more-reviews-banner h3 {
+  font-family: 'Playfair Display', serif; font-size: 1.8rem; font-weight: 700;
+  color: var(--white); margin-bottom: .8rem;
+}
+.more-reviews-banner p { color: rgba(255,255,255,.6); font-size: .95rem; font-weight: 300; margin-bottom: 2rem; }
+.btn-myhammer {
+  display: inline-block; background: var(--gold); color: var(--green-deep);
+  padding: .95rem 2.5rem; font-family: 'Epilogue', sans-serif;
+  font-size: .88rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase;
+  text-decoration: none; transition: background .3s;
+}
+.btn-myhammer:hover { background: var(--gold-light); }
+
+/* CTA */
+.reviews-cta {
+  background: var(--cream);
+  padding: 5rem;
+  display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 3rem;
+}
+.reviews-cta h2 { color: var(--green-deep); font-size: clamp(1.6rem, 2.5vw, 2.2rem); font-weight: 900; }
+.reviews-cta p { color: var(--text-mid); font-size: .95rem; margin-top: .4rem; font-weight: 300; }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 960px) {
+  .rating-overview { grid-template-columns: 1fr; gap: 2.5rem; padding: 3rem 1.5rem; }
+  .reviews-section { padding: 4rem 1.5rem; }
+  .reviews-grid { grid-template-columns: 1fr; }
+  .more-reviews-banner { padding: 3rem 1.5rem; }
+  .reviews-cta { grid-template-columns: 1fr; padding: 3rem 1.5rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="main-nav">
+  <a href="index.html" class="nav-logo">Tekin<span>Garten- und Landschaftsbau · Erlensee</span></a>
+  <ul class="nav-links">
+    <li><a href="index.html">Start</a></li>
+    <li><a href="projekte.html">Projekte</a></li>
+    <li><a href="bewertungen.html" class="active">Bewertungen</a></li>
+    <li><a href="kontakt.html">Kontakt</a></li>
+  </ul>
+  <a href="kontakt.html" class="nav-cta">Anfrage stellen</a>
+  <button class="hamburger" id="hamburger-btn" aria-label="Menü öffnen" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+<div class="mobile-menu" id="mobile-menu">
+  <a href="index.html" class="mob-link">Start</a>
+  <a href="projekte.html" class="mob-link">Projekte</a>
+  <a href="bewertungen.html" class="mob-link">Bewertungen</a>
+  <a href="kontakt.html" class="mob-link">Kontakt</a>
+  <a href="kontakt.html" class="btn-primary mobile-cta mob-link">Anfrage stellen</a>
+</div>
+
+<!-- PAGE HERO -->
+<div class="page-hero">
+  <div class="page-hero-content">
+    <p class="section-tag">Verifizierte Bewertungen</p>
+    <h1>Was unsere Kunden sagen</h1>
+    <p>45 echte Bewertungen von zufriedenen Kunden — transparent und verifiziert über MyHammer.</p>
+  </div>
+</div>
+
+<!-- RATING OVERVIEW -->
+<div class="rating-overview reveal">
+  <div class="rating-score">
+    <div class="rating-big" aria-label="4.8 von 5">4.8</div>
+    <span class="rating-stars-big" aria-hidden="true">★★★★★</span>
+    <p class="rating-count">Basierend auf <strong>45 Bewertungen</strong></p>
+  </div>
+
+  <div class="rating-bars" aria-label="Bewertungsverteilung">
+    <div class="bar-row">
+      <span class="bar-label">5 Sterne</span>
+      <div class="bar-track"><div class="bar-fill" style="width:82%"></div></div>
+      <span class="bar-count">37</span>
+    </div>
+    <div class="bar-row">
+      <span class="bar-label">4 Sterne</span>
+      <div class="bar-track"><div class="bar-fill" style="width:9%"></div></div>
+      <span class="bar-count">4</span>
+    </div>
+    <div class="bar-row">
+      <span class="bar-label">3 Sterne</span>
+      <div class="bar-track"><div class="bar-fill" style="width:7%"></div></div>
+      <span class="bar-count">3</span>
+    </div>
+    <div class="bar-row">
+      <span class="bar-label">2 Sterne</span>
+      <div class="bar-track"><div class="bar-fill" style="width:2%"></div></div>
+      <span class="bar-count">1</span>
+    </div>
+    <div class="bar-row">
+      <span class="bar-label">1 Stern</span>
+      <div class="bar-track"><div class="bar-fill" style="width:0%"></div></div>
+      <span class="bar-count">0</span>
+    </div>
+  </div>
+
+  <div class="myhammer-badge">
+    <div class="badge-logo">MyHammer</div>
+    <div class="badge-stars">★★★★★</div>
+    <p>4.8 / 5 Sterne<br>45 verifizierte Bewertungen</p>
+    <a href="https://www.my-hammer.de/auftragnehmer/garten-und-landschaftsbau-tekin/bewertungen" target="_blank" rel="noopener">Profil ansehen →</a>
+  </div>
+</div>
+
+<!-- REVIEWS GRID -->
+<section class="reviews-section">
+  <p class="section-tag reveal">Kundenstimmen</p>
+  <h2 class="section-title reveal">Aktuelle Bewertungen</h2>
+
+  <div class="reviews-grid">
+
+    <!-- 1: Schmidt Zaunbau ★★★★★ -->
+    <div class="review-card reveal">
+      <img class="review-card-image" src="image copy 3.png" alt="Ausgeführter Zaunbau und Einfahrtstor">
+      <div class="review-card-body">
+        <div class="review-stars" aria-label="5 von 5 Sternen">
+          ★★★★★ <span class="rating-num">5 / 5</span>
+        </div>
+        <p class="review-text">„Schnelle und absolut professionelle Errichtung unseres neuen schönen Gartenzauns! Wir wurden vorher sehr gut zu den Materialien und Möglichkeiten beraten. Die Umsetzung erfolgte dann sehr zügig und genau so, wie wir es uns gewünscht haben! Danke sehr!"</p>
+        <div class="review-meta">
+          <div class="review-author">
+            <strong>Schmidt</strong>
+            <span>Ottersberg</span>
+            <span class="review-date">12. Januar 2023</span>
+          </div>
+          <div class="review-project">Zaunbau<br>48 m · Holz</div>
+        </div>
+        <p class="review-source">Verifiziert via MyHammer</p>
+      </div>
+    </div>
+
+    <!-- 2: Seevetal Terrassenbau ★★★★★ -->
+    <div class="review-card reveal reveal-delay-1">
+      <img class="review-card-image" src="image copy 2.png" alt="Ausgeführte Terrassenarbeit Natursteinpflaster">
+      <div class="review-card-body">
+        <div class="review-stars" aria-label="5 von 5 Sternen">★★★★★ <span class="rating-num">5 / 5</span></div>
+        <p class="review-text">„Sehr freundlicher und zuverlässiger Betrieb. Einwandfreie Arbeit (Terrasse ausgebessert), hilfsbereit und absolut fachkundig. Auf jeden Fall empfehlenswert. Vielen, vielen DANK"</p>
+        <div class="review-meta">
+          <div class="review-author">
+            <strong>MyHammer-Kunde</strong>
+            <span>Seevetal</span>
+            <span class="review-date">14. Juli 2023</span>
+          </div>
+          <div class="review-project">Terrassenbau<br>15 m² · Stein</div>
+        </div>
+        <p class="review-source">Verifiziert via MyHammer</p>
+      </div>
+    </div>
+
+    <!-- 3: Halstenbek Pflasterarbeiten ★★★★★ -->
+    <div class="review-card reveal reveal-delay-2">
+      <img class="review-card-image" src="image copy 4.png" alt="Ausgeführte Pflasterarbeiten">
+      <div class="review-card-body">
+        <div class="review-stars" aria-label="5 von 5 Sternen">★★★★★ <span class="rating-num">5 / 5</span></div>
+        <p class="review-text">„Herr Tekin arbeitet flott und gründlich. Er ist ausgesprochen hilfsbereit. Sein Arbeitsergebnis ist sehr gut"</p>
+        <div class="review-meta">
+          <div class="review-author">
+            <strong>MyHammer-Kunde</strong>
+            <span>Halstenbek</span>
+            <span class="review-date">5. Juni 2023</span>
+          </div>
+          <div class="review-project">Pflasterarbeiten<br>21 m² · Terrasse</div>
+        </div>
+        <p class="review-source">Verifiziert via MyHammer</p>
+      </div>
+    </div>
+
+    <!-- 4: Hollenbek Gartenpflege ★★★★★ -->
+    <div class="review-card reveal">
+      <img class="review-card-image" src="image copy.png" alt="Großflächige Rasenpflege und Gartenarbeit">
+      <div class="review-card-body">
+        <div class="review-stars" aria-label="5 von 5 Sternen">★★★★★ <span class="rating-num">5 / 5</span></div>
+        <p class="review-text">„Einwandfreie, sehr gute und schnelle Arbeit sowie angenehme Kommunikation. Vielen Dank!"</p>
+        <div class="review-meta">
+          <div class="review-author">
+            <strong>MyHammer-Kunde</strong>
+            <span>Hollenbek</span>
+            <span class="review-date">2. August 2023</span>
+          </div>
+          <div class="review-project">Gartenpflege<br>1.000 m²</div>
+        </div>
+        <p class="review-source">Verifiziert via MyHammer</p>
+      </div>
+    </div>
+
+    <!-- 5: Sauensiek Heckenpflege ★★★★★ -->
+    <div class="review-card reveal reveal-delay-1">
+      <img class="review-card-image" src="image.png" alt="Gepflegter Garten mit Hecke und Rasen">
+      <div class="review-card-body">
+        <div class="review-stars" aria-label="5 von 5 Sternen">★★★★★ <span class="rating-num">5 / 5</span></div>
+        <p class="review-text">„Zuverlässig und sehr gute Arbeit. Kann ich nur weiter empfehlen."</p>
+        <div class="review-meta">
+          <div class="review-author">
+            <strong>MyHammer-Kunde</strong>
+            <span>Sauensiek</span>
+            <span class="review-date">25. Juli 2023</span>
+          </div>
+          <div class="review-project">Heckenpflege<br>Heckenschnitt</div>
+        </div>
+        <p class="review-source">Verifiziert via MyHammer</p>
+      </div>
+    </div>
+
+    <!-- 6: Manfred Seevetal ★★★★★ -->
+    <div class="review-card reveal reveal-delay-2">
+      <div class="review-card-image-placeholder" aria-hidden="true">🌿</div>
+      <div class="review-card-body">
+        <div class="review-stars" aria-label="5 von 5 Sternen">★★★★★ <span class="rating-num">5 / 5</span></div>
+        <p class="review-text no-text">Heckenpflege: 15 Sträucher zurückgeschnitten. Auftrag erfolgreich abgeschlossen.</p>
+        <div class="review-meta">
+          <div class="review-author">
+            <strong>Manfred</strong>
+            <span>Seevetal</span>
+            <span class="review-date">12. Juli 2023</span>
+          </div>
+          <div class="review-project">Heckenpflege<br>15 Sträucher</div>
+        </div>
+        <div class="review-reply">
+          <strong>Antwort des Betriebs</strong>
+          Vielen Dank!
+        </div>
+        <p class="review-source">Verifiziert via MyHammer</p>
+      </div>
+    </div>
+
+    <!-- 7: Hollenstedt Rasen ★★★★ -->
+    <div class="review-card reveal">
+      <img class="review-card-image" src="image.png" alt="Rasen-Neuanlage">
+      <div class="review-card-body">
+        <div class="review-stars" aria-label="4 von 5 Sternen">
+          ★★★★<span class="review-stars-empty">★</span> <span class="rating-num">4 / 5</span>
+        </div>
+        <p class="review-text">„Auftrag noch nicht begonnen. Termin ist vereinbart. Besprechung war sehr freundlich. Angebot kam umgehend."</p>
+        <div class="review-meta">
+          <div class="review-author">
+            <strong>MyHammer-Kunde</strong>
+            <span>Hollenstedt</span>
+            <span class="review-date">5. Juni 2023</span>
+          </div>
+          <div class="review-project">Rasen<br>80 m²</div>
+        </div>
+        <p class="review-source">Verifiziert via MyHammer</p>
+      </div>
+    </div>
+
+    <!-- 8: Hamburg Gartengestaltung ★★★★★ -->
+    <div class="review-card reveal reveal-delay-1">
+      <img class="review-card-image" src="image copy.png" alt="Gartengestaltung 300m²">
+      <div class="review-card-body">
+        <div class="review-stars" aria-label="5 von 5 Sternen">★★★★★ <span class="rating-num">5 / 5</span></div>
+        <p class="review-text no-text">Gartengestaltung: 300 m² Garten neu angelegt. Auftrag erfolgreich abgeschlossen.</p>
+        <div class="review-meta">
+          <div class="review-author">
+            <strong>MyHammer-Kunde</strong>
+            <span>Hamburg</span>
+            <span class="review-date">25. Mai 2023</span>
+          </div>
+          <div class="review-project">Gartengestaltung<br>300 m²</div>
+        </div>
+        <p class="review-source">Verifiziert via MyHammer</p>
+      </div>
+    </div>
+
+    <!-- 9: Hamburg Gartenpflege ★★★ -->
+    <div class="review-card reveal reveal-delay-2">
+      <div class="review-card-image-placeholder" aria-hidden="true">🌱</div>
+      <div class="review-card-body">
+        <div class="review-stars" aria-label="3 von 5 Sternen">
+          ★★★<span class="review-stars-empty">★★</span> <span class="rating-num">3 / 5</span>
+        </div>
+        <p class="review-text">„Die Arbeiten wurden wie erwartet ausgeführt."</p>
+        <div class="review-meta">
+          <div class="review-author">
+            <strong>MyHammer-Kunde</strong>
+            <span>Hamburg</span>
+            <span class="review-date">4. Oktober 2023</span>
+          </div>
+          <div class="review-project">Gartenpflege<br>Heckenschnitt</div>
+        </div>
+        <p class="review-source">Verifiziert via MyHammer</p>
+      </div>
+    </div>
+
+    <!-- 10: Schwarzenbek Gartenpflege ★★★ -->
+    <div class="review-card reveal">
+      <div class="review-card-image-placeholder" aria-hidden="true">🍂</div>
+      <div class="review-card-body">
+        <div class="review-stars" aria-label="3 von 5 Sternen">
+          ★★★<span class="review-stars-empty">★★</span> <span class="rating-num">3 / 5</span>
+        </div>
+        <p class="review-text no-text">Gartenpflege: 150 m², Unkraut entfernen, Wall-Bepflanzung entfernen. Auftrag abgeschlossen.</p>
+        <div class="review-meta">
+          <div class="review-author">
+            <strong>MyHammer-Kunde</strong>
+            <span>Schwarzenbek</span>
+            <span class="review-date">7. Februar 2024</span>
+          </div>
+          <div class="review-project">Gartenpflege<br>150 m²</div>
+        </div>
+        <p class="review-source">Verifiziert via MyHammer</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- MORE REVIEWS BANNER -->
+<div class="more-reviews-banner reveal">
+  <h3>Noch 35 weitere Bewertungen</h3>
+  <p>Dies sind die 10 aktuellsten Bewertungen. Alle 45 Bewertungen finden Sie auf MyHammer.</p>
+  <a href="https://www.my-hammer.de/auftragnehmer/garten-und-landschaftsbau-tekin/bewertungen" target="_blank" rel="noopener" class="btn-myhammer">
+    Alle Bewertungen auf MyHammer →
+  </a>
+</div>
+
+<!-- CTA -->
+<div class="reviews-cta reveal">
+  <div>
+    <h2>Werden auch Sie begeistert?</h2>
+    <p>Kostenlose Beratung vor Ort — unverbindlich und zum Festpreis.</p>
+  </div>
+  <a href="kontakt.html" class="btn-primary">Jetzt anfragen</a>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <span class="footer-logo">Tekin Garten- und Landschaftsbau</span>
+      <p>Ihr zuverlässiger Fachbetrieb für Garten- und Landschaftsbau im Main-Kinzig-Kreis.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Navigation</h4>
+      <ul>
+        <li><a href="index.html">Startseite</a></li>
+        <li><a href="projekte.html">Projekte</a></li>
+        <li><a href="bewertungen.html">Bewertungen</a></li>
+        <li><a href="kontakt.html">Kontakt</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Kontakt</h4>
+      <ul>
+        <li><a href="tel:+496183000000">+49 6183 · ··· ···</a></li>
+        <li><a href="mailto:info@tekin-gartenbau.de">info@tekin-gartenbau.de</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Tekin Garten- und Landschaftsbau · Erlensee</span>
+    <div class="footer-legal">
+      <a onclick="openModal('modal-impressum')">Impressum</a>
+      <a onclick="openModal('modal-datenschutz')">Datenschutz</a>
+    </div>
+  </div>
+</footer>
+
+<!-- MODALS -->
+<div class="modal-overlay" id="modal-impressum"><div class="modal"><button class="modal-close" onclick="closeModal('modal-impressum')">✕</button><h2>Impressum</h2><h3>Betreiber</h3><address>Tekin Garten- und Landschaftsbau<br>Musterstraße 1, 63526 Erlensee</address><h3>Kontakt</h3><p>Tel: +49 6183 · ··· ···<br>E-Mail: info@tekin-gartenbau.de</p><p class="modal-note">Bitte ersetzen Sie die Platzhalterdaten durch Ihre tatsächlichen Angaben.</p></div></div>
+<div class="modal-overlay" id="modal-datenschutz"><div class="modal"><button class="modal-close" onclick="closeModal('modal-datenschutz')">✕</button><h2>Datenschutzerklärung</h2><h3>Verantwortliche Stelle</h3><p>Tekin Garten- und Landschaftsbau, Musterstraße 1, 63526 Erlensee</p><h3>Erhobene Daten</h3><p>Kontaktformular-Daten werden nur zur Bearbeitung Ihrer Anfrage genutzt.</p><p class="modal-note">Bitte lassen Sie eine rechtssichere Datenschutzerklärung erstellen.</p></div></div>
+
+<script>
+  const observer = new IntersectionObserver(entries => entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } }), { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  const nav = document.getElementById('main-nav');
+  window.addEventListener('scroll', () => { nav.style.padding = window.scrollY > 60 ? (window.innerWidth > 960 ? '.75rem 5rem' : '.6rem 1.5rem') : (window.innerWidth > 960 ? '1.2rem 5rem' : '1rem 1.5rem'); });
+
+  const btn = document.getElementById('hamburger-btn');
+  const menu = document.getElementById('mobile-menu');
+  btn.addEventListener('click', () => { const open = menu.classList.toggle('open'); btn.classList.toggle('open', open); btn.setAttribute('aria-expanded', open); document.body.style.overflow = open ? 'hidden' : ''; });
+  document.querySelectorAll('.mob-link').forEach(l => l.addEventListener('click', () => { menu.classList.remove('open'); btn.classList.remove('open'); document.body.style.overflow = ''; }));
+
+  function openModal(id) { document.getElementById(id).classList.add('open'); document.body.style.overflow = 'hidden'; }
+  function closeModal(id) { document.getElementById(id).classList.remove('open'); document.body.style.overflow = ''; }
+  document.querySelectorAll('.modal-overlay').forEach(o => o.addEventListener('click', e => { if (e.target === o) closeModal(o.id); }));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') document.querySelectorAll('.modal-overlay.open').forEach(m => closeModal(m.id)); });
+</script>
+</body>
+</html>
